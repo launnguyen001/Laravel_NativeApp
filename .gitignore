@@ -1,0 +1,32 @@
+# Local secrets and environment-specific settings
+ServerLaravel/.env
+ServerLaravel/.env.*
+!ServerLaravel/.env.example
+App/.env*
+!App/.env.example
+
+# Local coding-agent settings
+**/.agents/
+**/.opencode/
+**/AGENTS.md
+**/CLAUDE.md
+**/.mcp.json
+**/opencode.json
+ServerLaravel/boost.json
+
+# Dependencies and generated output
+**/node_modules/
+ServerLaravel/vendor/
+ServerLaravel/public/build/
+ServerLaravel/public/storage
+App/.expo/
+App/dist/
+App/web-build/
+
+# Local caches, logs, databases, and editor files
+ServerLaravel/.phpunit.result.cache
+ServerLaravel/storage/logs/*.log
+ServerLaravel/database/*.sqlite
+ServerLaravel/database/*.db
+.DS_Store
+*.log
