@@ -1,0 +1,27 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: ddev-${DDEV_SITENAME}-mongo
+    hostname: mongo
+    restart: "no"
+    expose:
+      - 27017
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: db
+      MONGO_INITDB_ROOT_PASSWORD: db
+      MONGO_INITDB_DATABASE: laravelapp
+    volumes:
+      - mongo:/data/db
+      - mongo-config:/data/configdb
+      - .:/mnt/ddev_config
+      - ddev-global-cache:/mnt/ddev-global-cache
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --eval 'db.runCommand(\"ping\").ok' localhost:27017/test --quiet"]
+      timeout: 60s
+
+volumes:
+  mongo:
+  mongo-config:

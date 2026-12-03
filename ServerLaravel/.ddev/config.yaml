@@ -1,0 +1,12 @@
+name: lrvapp
+type: laravel
+docroot: public
+php_version: "8.3"
+webserver_type: nginx-fpm
+webimage_extra_packages:
+  - "php${DDEV_PHP_VERSION}-mongodb"
+database:
+  type: mariadb
+  version: "10.11"
+composer_version: "2"
+web_environment: []
